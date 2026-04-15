@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Marcia — Guia de Vendas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0F0F0F;
+            --surface: #1A1A1A;
+            --surface-accent: #252525;
+            --text: #E0E0E0;
+            --muted: #888888;
+            --accent: #D6A495; /* Bronze/Rosa Seco para combinar com o portfólio */
+            --gold: #C5A059;
+            --success: #25D366;
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Montserrat', sans-serif;
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: var(--sans);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 100px; /* Espaço para a navegação inferior */
+        }
+
+        .header {
+            padding: 40px 24px 24px;
+            background: linear-gradient(to bottom, var(--surface), var(--bg));
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* ── TABS ── */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            background: var(--surface);
+            border: 1px solid var(--surface-accent);
+            color: var(--muted);
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--gold);
+            color: var(--bg);
+            border-color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ── SEÇÕES ── */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: var(--gold);
+        }
+
+        /* ── SCRIPTS ── */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--surface-accent);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-tag {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gold);
+            background: rgba(197, 160, 89, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .script-box {
+            background: var(--bg);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+            border: 1px dashed var(--surface-accent);
+        }
+
+        .btn-copy {
+            width: 100%;
+            background: var(--gold);
+            color: var(--bg);
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-copy:active { transform: scale(0.98); }
+
+        /* ── CHECKLIST ── */
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            background: var(--surface);
+            margin-bottom: 10px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .check-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .check-item.done .check-box {
+            background: var(--gold);
+        }
+
+        .check-item.done .check-box::after {
+            content: '✓';
+            color: var(--bg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .check-text { font-size: 14px; color: var(--text); }
+        .check-item.done .check-text { color: var(--muted); text-decoration: line-through; }
+
+        /* ── FOOTER NAV ── */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 24px;
+            border-top: 1px solid var(--surface-accent);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .nav-item.active { color: var(--gold); }
+
+        .nav-icon { font-size: 20px; }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast">Copiado com sucesso!</div>
+
+    <header class="header">
+        <h1>Guia de Vendas</h1>
+        <p>Marcia — Gestão Digital</p>
+    </header>
+
+    <div class="container">
+        <!-- TABS HIDDEN ON MOBILE (Using Bottom Nav instead) -->
+        
+        <!-- SECTION: SCRIPTS -->
+        <div id="sec-scripts" class="section active">
+            <h2>Roteiros Poderosos</h2>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">1. Abordagem / Prospecção</span>
+                </div>
+                <div class="script-box" id="script1">Oi [Nome]! Vi seu perfil e amei os conteúdos. Notei que você ainda não tem um Minisite Premium na bio. Montei um modelo de como sua marca ficaria com um visual muito mais profissional. Posso te enviar para você ver?</div>
+                <button class="btn-copy" onclick="copyToClipboard('script1')">Copiar Abordagem</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">2. Fechamento (100% Antecipado)</span>
+                </div>
+                <div class="script-box" id="script2">Que bom que gostou! Para darmos início, o investimento é de R$ [Valor] (Pagamento Único). 
+
+Trabalhamos com 100% do valor antecipado para garantir sua entrega em até [Prazo]. Assim que confirmar o pagamento, já te mando os próximos passos para montarmos tudo! Podemos fechar?</div>
+                <button class="btn-copy" onclick="copyToClipboard('script2')">Copiar Fechamento</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">3. Enviar Link do Briefing (Nível Master)</span>
+                </div>
+                <div class="script-box" id="script_link">Soraya, para facilitar e deixar tudo bem organizado, preparei uma página exclusiva para você preencher os dados do seu site! ✨
+
+Pode preencher por aqui:
+[LINK_DO_BRIEFING]
+
+Assim que você terminar, as informações já chegam no meu WhatsApp e a gente já começa a produção!</div>
+                <button class="btn-copy" onclick="copyToClipboard('script_link')">Copiar Script do Link</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">4. Pedindo Restante Manuscrito</span>
+                </div>
+                <div class="script-box" id="script3">Pagamento confirmado! 🎉 Agora vamos deixar seu site incrível. 
+
+Preciso que me envie aqui o seguinte:
+🔹 Logotipo (se tiver)
+🔹 Link do seu WhatsApp
+🔹 Fotos dos seus produtos ou serviços
+🔹 Suas cores favoritas
+🔹 Sua localização
+🔹 Tabela de preços (opcional)
+🔹 Uma foto sua e um pequeno texto sobre você.
+
+Estou animada para começar!</div>
+                <button class="btn-copy" onclick="copyToClipboard('script3')">Copiar Pedido de Dados</button>
+            </div>
+        </div>
+
+        <!-- SECTION: BRIEFING -->
+        <div id="sec-briefing" class="section">
+            <h2>Checklist de Entrega</h2>
+            <p style="font-size: 13px; color: var(--muted); margin-bottom: 20px;">Marque conforme for recebendo:</p>
+            
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Logotipo (PNG ou vetor)</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Link do WhatsApp do cliente</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Fotos dos produtos/serviços</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Cores de preferência</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Localização (Google Maps/Endereço)</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Tabela de Preços (se houver)</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Foto da Profissional</span>
+            </div>
+            <div class="check-item" onclick="toggleCheck(this)">
+                <div class="check-box"></div>
+                <span class="check-text">Texto "Sobre Mim"</span>
+            </div>
+        </div>
+
+        <!-- SECTION: PAGAMENTO -->
+        <div id="sec-pagamento" class="section">
+            <h2>Gestão de Pagamentos</h2>
+            
+            <div class="card">
+                <div class="card-tag" style="margin-bottom: 12px; display: inline-block;">Minha Chave Pix</div>
+                <div class="script-box" id="pix_key" style="text-align: center; font-size: 20px; font-weight: 600; color: var(--gold);">49999619123</div>
+                <button class="btn-copy" onclick="copyToClipboard('pix_key')">Copiar Chave Pix</button>
+            </div>
+
+            <div class="card">
+                <div class="card-tag" style="margin-bottom: 12px; display: inline-block;">Links Mercado Pago</div>
+                
+                <div style="margin-bottom: 16px;">
+                    <label style="font-size: 11px; color: var(--gold); display: block; margin-bottom: 4px;">Link R$ 297 (Vitrine)</label>
+                    <div class="script-box" id="link297" style="font-size: 11px; overflow: hidden; text-overflow: ellipsis;">[ COLE SEU LINK AQUI ]</div>
+                    <button class="btn-copy" style="background: var(--surface-accent); color: var(--gold); border: 1px solid var(--gold);" onclick="copyToClipboard('link297')">Copiar Link 297</button>
+                </div>
+
+                <div>
+                    <label style="font-size: 11px; color: var(--gold); display: block; margin-bottom: 4px;">Link R$ 497 (Express)</label>
+                    <div class="script-box" id="link497" style="font-size: 11px; overflow: hidden; text-overflow: ellipsis;">[ COLE SEU LINK AQUI ]</div>
+                    <button class="btn-copy" style="background: var(--surface-accent); color: var(--gold); border: 1px solid var(--gold);" onclick="copyToClipboard('link497')">Copiar Link 497</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="font-family: var(--serif); color: var(--gold); margin-bottom: 12px;">Script de Cobrança Premium</h3>
+                <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Copie e envie para fechar agora:</p>
+                <div class="script-box" id="script_pay">✨ *OPÇÕES DE INVESTIMENTO*
+
+Para darmos início ao seu projeto hoje, escolha a melhor opção para você:
+
+🔹 *Opção 1: Pix (À vista)*
+Chave: 49999619123
+
+🔹 *Opção 2: Cartão de Crédito*
+Link Seguro (Em até 3x): [COLE_O_LINK_AQUI]
+
+Assim que realizar o pagamento, me envie o comprovante por aqui para eu te mandar o link do briefing! 🚀</div>
+                <button class="btn-copy" onclick="copyToClipboard('script_pay')">Copiar Script de Cobrança</button>
+            </div>
+        </div>
+    </div>
+
+        <!-- SECTION: PLANOS -->
+        <div id="sec-planos" class="section">
+            <h2>Planos e Detalhes</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">R$ 297 + R$ 49,90/mês</span>
+                </div>
+                <h3 style="font-family: var(--serif); color: var(--gold); margin-bottom: 12px;">Vitrine Afiliados</h3>
+                <ul style="font-size: 13px; color: var(--muted); list-style: none; padding-left: 0;">
+                    <li>✓ Organização por Categorias</li>
+                    <li>✓ Links camuflados e bonitos</li>
+                    <li>✓ Visual Minimalista Premium</li>
+                    <li>✓ Foco em facilidade de clique</li>
+                    <li>✓ Otimizado para Instagram</li>
+                    <li>✓ Até 20 produtos inclusos</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">R$ 297 + R$ 49,90/mês</span>
+                </div>
+                <h3 style="font-family: var(--serif); color: var(--gold); margin-bottom: 12px;">Integração Google</h3>
+                <ul style="font-size: 13px; color: var(--muted); list-style: none; padding-left: 0;">
+                    <li>✓ Configuração Google Maps</li>
+                    <li>✓ Gestão Google Meu Negócio</li>
+                    <li>✓ Estratégia de SEO Local</li>
+                    <li>✓ Captação de Avaliações 5 estrelas</li>
+                    <li>✓ Linkagem com Vitrine Digital</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">R$ 497 + R$ 49,90/mês</span>
+                </div>
+                <h3 style="font-family: var(--serif); color: var(--gold); margin-bottom: 12px;">Página Express</h3>
+                <ul style="font-size: 13px; color: var(--muted); list-style: none; padding-left: 0;">
+                    <li>✓ Entrega recorde (até 24h)</li>
+                    <li>✓ Design focado em agendamentos</li>
+                    <li>✓ Link bio alta performance</li>
+                    <li>✓ Botão de Ação único</li>
+                    <li>✓ Integração direta com vendas</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-tag">R$ 797 + R$ 49,90/mês</span>
+                </div>
+                <h3 style="font-family: var(--serif); color: var(--gold); margin-bottom: 12px;">Vitrine Digital (Premium)</h3>
+                <ul style="font-size: 13px; color: var(--muted); list-style: none; padding-left: 0;">
+                    <li>✓ Copywriting Persuasivo</li>
+                    <li>✓ 100% Responsivo (Celular/Tablet)</li>
+                    <li>✓ Botão WhatsApp Flutuante</li>
+                    <li>✓ Otimização de Velocidade e SEO</li>
+                    <li>✓ Design Exclusivo e Minimalista</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="switchSection('sec-scripts', this)">
+            <span class="nav-icon">💬</span>
+            <span>Scripts</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchSection('sec-briefing', this)">
+            <span class="nav-icon">📋</span>
+            <span>Briefing</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchSection('sec-planos', this)">
+            <span class="nav-icon">💎</span>
+            <span>Planos</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchSection('sec-pagamento', this)">
+            <span class="nav-icon">💰</span>
+            <span>Pagos</span>
+        </a>
+    </nav>
+
+    <script>
+        function switchSection(sectionId, el) {
+            // Esconde todas as seções
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            // Mostra a selecionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Atualiza botões da nav
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            el.classList.add('active');
+
+            // Scroll para o topo
+            window.scrollTo(0, 0);
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('done');
+        }
+
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast();
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

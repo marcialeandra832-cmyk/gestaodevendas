@@ -1,0 +1,387 @@
+/* Variables */
+:root {
+    --gold-light: #f9d877;
+    --gold: #d4af37;
+    --gold-dark: #aa8c2c;
+    --bg-dark: #0a0b0e;
+    --bg-surface: rgba(20, 22, 28, 0.6);
+    --border-glass: rgba(212, 175, 55, 0.15);
+    --text-title: #ffffff;
+    --text-body: #a9a9b3;
+    --whatsapp: #25D366;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Abstract Animated Background */
+.bg-animated {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100vw; height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.35;
+    animation: drift 25s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 50vw; height: 50vw;
+    background: #391d12;
+    top: -10%; left: -20%;
+}
+
+.orb-2 {
+    width: 40vw; height: 40vw;
+    background: #111a22; /* very dark blue tint */
+    bottom: -10%; right: -10%;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 30vw; height: 30vw;
+    background: #352615; /* goldish dark tint */
+    top: 40%; left: 50%;
+    transform: translateX(-50%);
+    animation-duration: 30s;
+}
+
+.grid-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.5;
+}
+
+@keyframes drift {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(15vh) scale(1.1); }
+}
+
+/* Layout Container */
+.app-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.luxury-header {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.avatar-glow {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.avatar-glow::before {
+    content: '';
+    position: absolute;
+    top: -5px; left: -5px; right: -5px; bottom: -5px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(15px);
+    opacity: 0.6;
+    animation: pulse 3s infinite alternate;
+}
+
+.avatar {
+    width: 100px; height: 100px;
+    background: #000;
+    border-radius: 50%;
+    border: 2px solid rgba(212, 175, 55, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 2rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.luxury-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--text-title);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.luxury-header p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; filter: blur(10px); }
+    100% { opacity: 0.8; filter: blur(20px); }
+}
+
+/* VIP Banner Premium */
+.premium-banner {
+    position: relative;
+    background: linear-gradient(145deg, rgba(30, 30, 35, 0.8), rgba(15, 15, 18, 0.9));
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    backdrop-filter: blur(20px);
+}
+
+.premium-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.banner-badge {
+    position: absolute;
+    top: 15px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+.premium-banner h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-title);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.premium-banner p {
+    margin-bottom: 2rem;
+}
+
+/* Golden Pulse Button */
+.btn-gold-pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+.btn-gold-pulse:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(212, 175, 55, 0.4);
+    background: linear-gradient(135deg, #fff, var(--gold));
+}
+
+/* Section Headings */
+.section-heading {
+    margin-bottom: 2rem;
+    text-align: left;
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-title);
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.section-heading span {
+    font-size: 0.9rem;
+    color: var(--text-body);
+    font-weight: 300;
+}
+
+/* High-End List List */
+.products-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Horizontal Glass Card */
+.product-card-lux {
+    display: flex;
+    align-items: center;
+    background: var(--bg-surface);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+.product-card-lux:hover {
+    transform: translateX(10px);
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(30, 32, 40, 0.8);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6), inset 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+.product-card-lux::after {
+    content: '→';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%) translateX(-20px);
+    font-size: 1.5rem;
+    opacity: 0;
+    color: var(--gold);
+    transition: all 0.3s ease;
+}
+
+.product-card-lux:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.lux-image-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    flex-shrink: 0;
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lux-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.product-card-lux:hover .lux-image {
+    transform: scale(1.1);
+}
+
+.lux-info {
+    margin-left: 1.5rem;
+    flex-grow: 1;
+    padding-right: 2rem;
+}
+
+.lux-title {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-title);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.lux-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Footer */
+.luxury-footer {
+    margin-top: 5rem;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 3rem;
+}
+
+.footer-cta h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-title);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--text-body);
+    color: var(--text-body);
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.footer-bottom {
+    margin-top: 4rem;
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .premium-banner {
+        padding: 2.5rem 1.5rem;
+    }
+    
+    .product-card-lux {
+        flex-direction: row;
+        padding: 1rem;
+    }
+    
+    .lux-image-wrapper {
+        width: 70px; height: 70px;
+    }
+    
+    .lux-info {
+        margin-left: 1rem;
+    }
+}
